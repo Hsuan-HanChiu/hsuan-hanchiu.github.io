@@ -1,0 +1,115 @@
+cv:
+  name: Hsuan-Han (Sean) Chiu
+  label: PhD Student, Chemical Engineering, Purdue University
+  email: chiu137@purdue.edu
+  location: West Lafayette, IN
+  image: ""
+  summary: Chemical engineering PhD student focused on process optimization. Before my PhD, I used rigorous simulation to design, optimize and control CO2 conversion processes and to weigh their cost and emissions. My PhD work builds AI tools that explain optimization model solutions in plain language, so that engineers and decision makers can act on them.
+
+  social_networks:
+    - network: GitHub
+      username: Hsuan-HanChiu
+
+  sections:
+    Education:
+      - institution: Purdue University
+        location: West Lafayette, IN
+        area: Chemical Engineering
+        studyType: PhD
+        start_date: 2024
+        end_date: present
+      - institution: National Taiwan University of Science and Technology
+        location: Taipei, Taiwan
+        area: Chemical Engineering
+        studyType: M.S.
+        start_date: 2021
+        end_date: 2023
+      - institution: Chang Gung University
+        location: Taoyuan, Taiwan
+        area: Chemical and Material Engineering
+        studyType: B.S. in Engineering
+        start_date: 2017
+        end_date: 2021
+
+    Research Experience:
+      - company: Purdue University, Department of Chemical Engineering
+        position: Graduate Researcher (advisor Prof. Can Li)
+        location: West Lafayette, IN
+        start_date: 2024
+        end_date: present
+        summary: Explaining optimization solutions to non-experts.
+        highlights:
+          - Built OptiChat, a multi-agent LLM framework that answers plain-language questions about Pyomo optimization models and explains their solutions to users who are not optimization experts.
+          - Covers nine analysis types, including sensitivity, feasibility restoration, robustness, what-if, why-not and rolling-horizon questions.
+          - Agents write, run and check solver code before an explainer agent reports the answer; a single expert-prompt design cut cost by 30–65% on several question types.
+          - Presented at the INFORMS Annual Meeting and the AIChE Annual Meeting (both Nov 2026).
+      - company: National Taiwan University, Department of Chemical Engineering
+        position: Research Assistant
+        location: Taipei, Taiwan
+        start_date: 2023
+        end_date: 2024
+        highlights:
+          - Conducted a literature review of 85+ journal articles to write a project proposal.
+          - Mentored junior students in experiments and applied algorithms to Aspen Plus simulations.
+          - Evaluated and documented simulation results for economic cost and environmental impact.
+      - company: National Taiwan University of Science and Technology
+        position: M.S. Researcher
+        location: Taipei, Taiwan
+        start_date: 2021
+        end_date: 2023
+        summary: Process design, optimization and control of CO2 conversion processes.
+
+    Industry Experience:
+      - company: Chihan Technology Corporation
+        position: Summer Intern
+        location: Taoyuan, Taiwan
+        start_date: 2020-07
+        end_date: 2020-09
+        highlights:
+          - Built an absorption tower in a polyester textile factory to reduce waste gas emission.
+          - Measured and recorded readings on devices such as pressure gauges and controllers.
+          - Helped manage an emergency (chemical fire); prevented the flames from spreading.
+
+    Teaching:
+      - company: Purdue University
+        position: Teaching Assistant, CHE 320 Statistical Modeling and Quality Enhancement
+        location: West Lafayette, IN
+        start_date: 2026-01
+        end_date: 2026-12
+        highlights:
+          - Spring 2026, two recitation classes of 50 students each.
+          - Fall 2026, one recitation class of 30 students.
+      - company: National Taiwan University
+        position: Teaching Assistant, Process Control
+        location: Taipei, Taiwan
+        start_date: 2023-09
+        end_date: 2023-12
+
+    Mentoring:
+      - company: IIT Kharagpur, Department of Chemical Engineering
+        position: Mentor to Yeshfeen Fatima
+        start_date: 2026
+        end_date: present
+        summary: LLM-as-a-judge to evaluate how well LLMs generate optimization models.
+      - company: Birla Institute of Technology and Science, Department of Chemical Engineering
+        position: Mentor to Aditya Swaroop
+        start_date: 2026
+        end_date: present
+        summary: Preference elicitation for optimization modeling from user conversations.
+      - company: Purdue University, Department of Computer Science
+        position: Mentor to Sai Brinda Akuthota
+        start_date: 2026
+        end_date: present
+        summary: Benchmark generation for optimization-modeling preference elicitation.
+
+    Professional Service:
+      - name: Journal reviewer
+        keywords: "Computers & Chemical Engineering, Scientific Reports, Chemical Papers, Discover Sustainability, Discover Energy, Discover Applied Sciences, Discover Catalysis, Discover Environment"
+
+    Skills:
+      - name: Optimization
+        keywords: "Pyomo, mathematical programming, operations research"
+      - name: AI
+        keywords: "LLM agents, multi-agent systems, Google Agent Development Kit"
+      - name: Process systems
+        keywords: "Aspen Plus, rigorous process simulation, techno-economic analysis, process control"
