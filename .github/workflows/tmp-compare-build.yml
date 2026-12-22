@@ -30,20 +30,25 @@ jobs:
           pip3 install -q --upgrade nbconvert
           npm install -g purgecss
           sed -i "s#^\( *repo:\) *alshedivat/al-folio#\1 ${GITHUB_REPOSITORY}#" _config.yml
-          bundle list | grep -E 'crass|loofah|nokogiri|addressable|css_parser|activesupport'
-          bundle exec jekyll build && purgecss -c purgecss.config.js && mv _site /tmp/new
-          git checkout origin/main -- Gemfile.lock
-          rm -rf .jekyll-cache
-          bundle install
-          bundle list | grep -E 'crass|loofah|nokogiri|addressable|css_parser|activesupport'
-          bundle exec jekyll build && purgecss -c purgecss.config.js && mv _site /tmp/old
+          cp _config.yml /tmp/config.full
+          build() { rm -rf .jekyll-cache _site; bundle exec jekyll build; purgecss -c purgecss.config.js; mv _site /tmp/$1; }
+          sed -i '/^external_sources:/,/^# ----/{/^# ----/!d}' _config.yml
+          build both
+          git checkout origin/main -- Gemfile.lock && bundle install
+          build demo
+          cp /tmp/config.full _config.yml
+          build main
       - name: Compare
         run: |
-          git worktree add -q /tmp/live origin/gh-pages
-          rm -f /tmp/live/.git
-          echo "FILES new=$(find /tmp/new -type f | wc -l) old=$(find /tmp/old -type f | wc -l) live=$(find /tmp/live -type f | wc -l)"
-          echo "=== old lock vs new lock"; diff -rq /tmp/old /tmp/new | tee /tmp/d1 || true
-          echo "=== live vs new lock"; diff -rq /tmp/live /tmp/new | tee /tmp/d2 || true
-          echo "=== detail old vs new"; diff -r /tmp/old /tmp/new | cut -c1-600 | head -100 || true
-          echo "=== detail live vs new"; diff -r /tmp/live /tmp/new | cut -c1-600 | head -100 || true
-          echo "::notice title=compare::old-vs-new=$(wc -l < /tmp/d1) live-vs-new=$(wc -l < /tmp/d2) $(head -c 1500 /tmp/d1 /tmp/d2 | tr '\n' '|')"
+          git worktree add -q /tmp/live origin/gh-pages && rm -f /tmp/live/.git
+          for d in live main demo both; do
+            sed -i -E 's#<lastmod>[^<]*</lastmod>##g' /tmp/$d/sitemap.xml
+            sed -i -E 's#<updated>[^<]*</updated>#<updated/>#' /tmp/$d/feed.xml
+            sed -i -E 's#<title>jekyll-jupyter-notebook[^<]*#<title>nb#' /tmp/$d/assets/jupyter/blog.ipynb.html
+            for f in $(grep -rlIE . /tmp/$d --include=*.html --include=*.xml); do sed -i -E 's/(<|\{id:)/\n\1/g' "$f"; done
+          done
+          for p in "live main" "main demo" "demo both"; do set -- $p; echo "=== $1 vs $2"; diff -rq /tmp/$1 /tmp/$2 || true; done
+          echo "=== removed/added lines outside blog, counted"
+          diff -r -x blog /tmp/main /tmp/demo | grep '^[<>]' | cut -c1-260 | sort | uniq -c | sort -rn | head -60 || true
+          echo "=== blog page now"; sed 's/<[^>]*>//g' /tmp/demo/blog/index.html | grep -v '^ *$' | cut -c1-160 | tail -40
+          echo "=== END"
