@@ -1,0 +1,49 @@
+name: Temporary build comparison
+on:
+  push:
+    branches: [tmp-compare-gem-update]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.5"
+          bundler-cache: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Build with both lock files
+        env:
+          JEKYLL_ENV: production
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          pip3 install -q --upgrade nbconvert
+          npm install -g purgecss
+          sed -i "s#^\( *repo:\) *alshedivat/al-folio#\1 ${GITHUB_REPOSITORY}#" _config.yml
+          bundle list | grep -E 'crass|loofah|nokogiri|addressable|css_parser|activesupport'
+          bundle exec jekyll build && purgecss -c purgecss.config.js && mv _site /tmp/new
+          git checkout origin/main -- Gemfile.lock
+          rm -rf .jekyll-cache
+          bundle install
+          bundle list | grep -E 'crass|loofah|nokogiri|addressable|css_parser|activesupport'
+          bundle exec jekyll build && purgecss -c purgecss.config.js && mv _site /tmp/old
+      - name: Compare
+        run: |
+          git worktree add -q /tmp/live origin/gh-pages
+          rm -f /tmp/live/.git
+          echo "FILES new=$(find /tmp/new -type f | wc -l) old=$(find /tmp/old -type f | wc -l) live=$(find /tmp/live -type f | wc -l)"
+          echo "=== old lock vs new lock"; diff -rq /tmp/old /tmp/new | tee /tmp/d1 || true
+          echo "=== live vs new lock"; diff -rq /tmp/live /tmp/new | tee /tmp/d2 || true
+          echo "=== detail old vs new"; diff -r /tmp/old /tmp/new | cut -c1-600 | head -100 || true
+          echo "=== detail live vs new"; diff -r /tmp/live /tmp/new | cut -c1-600 | head -100 || true
+          echo "::notice title=compare::old-vs-new=$(wc -l < /tmp/d1) live-vs-new=$(wc -l < /tmp/d2) $(head -c 1500 /tmp/d1 /tmp/d2 | tr '\n' '|')"
